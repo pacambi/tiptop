@@ -6,7 +6,7 @@
   <meta name="description" content="Comment Annemasse-o-meter utilise et conserve les données de votre planning sur votre appareil.">
   <title>Politique de confidentialité — Annemasse-o-meter</title>
   <link rel="icon" type="image/png" href="assets/annemasse-o-meter.png">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -16,9 +16,15 @@
   <img src="assets/annemasse-o-meter.png" alt="" width="36" height="36">
   <span>Annemasse-o-meter</span>
 </a>
-      <nav class="site-nav" aria-label="Navigation principale"><a class="desktop-link" href="support.html#setup">Installation</a>
+      <nav class="site-nav" aria-label="Navigation principale"><a href="support.html#setup">Installation</a>
     <a href="support.html">Assistance</a>
-    <a class="desktop-link" href="privacy.html" aria-current="page">Confidentialité</a></nav>
+    <a href="privacy.html" aria-current="page">Confidentialité</a></nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav class="site-nav" aria-label="Navigation principale"><a href="support.html#setup">Installation</a>
+    <a href="support.html">Assistance</a>
+    <a href="privacy.html" aria-current="page">Confidentialité</a></nav>
+      </details>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -57,7 +63,7 @@
       </section>
       <section id="contact-et-mises-a-jour">
         <h2>Contact et mises à jour</h2>
-        <p>Contactez le développeur à l’adresse <a href="mailto:pa@cambi.ch">pa@cambi.ch</a> ou envoyez un retour via TestFlight. N’incluez pas d’en-têtes d’authentification, de mots de passe ou de plannings personnels non anonymisés.</p>
+        <p>Contactez le développeur à l’adresse <a href="mailto:contact@annemasse-o-meter.ch">contact@annemasse-o-meter.ch</a> ou envoyez un retour via TestFlight. N’incluez pas d’en-têtes d’authentification, de mots de passe ou de plannings personnels non anonymisés.</p>
   <p>Cette politique sera mise à jour si le traitement des données par l’app change. La date d’entrée en vigueur ci-dessus identifie cette version.</p>
       </section>
     </article>
@@ -82,10 +88,21 @@
 </a>
         <p>Extension Safari non officielle · Bêta</p>
       </div>
-      <nav class="site-nav" aria-label="Navigation de pied de page"><a class="desktop-link" href="support.html#setup">Installation</a>
+      <nav class="site-nav" aria-label="Navigation de pied de page"><a href="support.html#setup">Installation</a>
     <a href="support.html">Assistance</a>
-    <a class="desktop-link" href="privacy.html" aria-current="page">Confidentialité</a></nav>
+    <a href="privacy.html" aria-current="page">Confidentialité</a></nav>
     </div>
   </footer>
+  <script>
+    const mobileNav = document.querySelector(".mobile-nav");
+    mobileNav.addEventListener("click", event => {
+      if (event.target.closest("a")) mobileNav.open = false;
+    });
+    mobileNav.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !mobileNav.open) return;
+      mobileNav.open = false;
+      mobileNav.querySelector("summary").focus();
+    });
+  </script>
 </body>
 </html>

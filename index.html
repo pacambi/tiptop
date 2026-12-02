@@ -6,7 +6,7 @@
   <meta name="description" content="Consultez votre temps de service lié à Annemasse, par mois et par jour, avec cette extension Safari non officielle pour SOPREweb sur iPhone et iPad.">
   <title>Annemasse-o-meter — Extension Safari pour SOPREweb</title>
   <link rel="icon" type="image/png" href="assets/annemasse-o-meter.png">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -16,9 +16,15 @@
   <img src="assets/annemasse-o-meter.png" alt="" width="36" height="36">
   <span>Annemasse-o-meter</span>
 </a>
-      <nav class="site-nav" aria-label="Navigation principale"><a class="desktop-link" href="#setup">Installation</a>
+      <nav class="site-nav" aria-label="Navigation principale"><a href="#setup">Installation</a>
     <a href="support.html">Assistance</a>
-    <a class="desktop-link" href="privacy.html">Confidentialité</a></nav>
+    <a href="privacy.html">Confidentialité</a></nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav class="site-nav" aria-label="Navigation principale"><a href="#setup">Installation</a>
+    <a href="support.html">Assistance</a>
+    <a href="privacy.html">Confidentialité</a></nav>
+      </details>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -31,7 +37,7 @@
     </div>
     <div class="hero-action">
       <div class="hero-buttons">
-        <a class="button button-primary" href="mailto:pa@cambi.ch?subject=Annemasse-o-meter%20%E2%80%93%20acc%C3%A8s%20%C3%A0%20la%20b%C3%AAta">Demander l’accès à la bêta</a>
+        <a class="button button-primary" href="mailto:contact@annemasse-o-meter.ch?subject=Annemasse-o-meter%20%E2%80%93%20acc%C3%A8s%20%C3%A0%20la%20b%C3%AAta">Demander l’accès à la bêta</a>
         <a class="button button-secondary" href="#setup">Voir l’installation</a>
       </div>
       <p>Pour iPhone et iPad</p>
@@ -157,10 +163,21 @@
 </a>
         <p>Extension Safari non officielle · Bêta</p>
       </div>
-      <nav class="site-nav" aria-label="Navigation de pied de page"><a class="desktop-link" href="#setup">Installation</a>
+      <nav class="site-nav" aria-label="Navigation de pied de page"><a href="#setup">Installation</a>
     <a href="support.html">Assistance</a>
-    <a class="desktop-link" href="privacy.html">Confidentialité</a></nav>
+    <a href="privacy.html">Confidentialité</a></nav>
     </div>
   </footer>
+  <script>
+    const mobileNav = document.querySelector(".mobile-nav");
+    mobileNav.addEventListener("click", event => {
+      if (event.target.closest("a")) mobileNav.open = false;
+    });
+    mobileNav.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !mobileNav.open) return;
+      mobileNav.open = false;
+      mobileNav.querySelector("summary").focus();
+    });
+  </script>
 </body>
 </html>

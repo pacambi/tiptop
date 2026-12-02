@@ -6,7 +6,7 @@
   <meta name="description" content="Installez Annemasse-o-meter ou obtenez de l’aide avec l’extension Safari.">
   <title>Assistance — Annemasse-o-meter</title>
   <link rel="icon" type="image/png" href="assets/annemasse-o-meter.png">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -16,9 +16,15 @@
   <img src="assets/annemasse-o-meter.png" alt="" width="36" height="36">
   <span>Annemasse-o-meter</span>
 </a>
-      <nav class="site-nav" aria-label="Navigation principale"><a class="desktop-link" href="#setup">Installation</a>
+      <nav class="site-nav" aria-label="Navigation principale"><a href="#setup">Installation</a>
     <a href="support.html" aria-current="page">Assistance</a>
-    <a class="desktop-link" href="privacy.html">Confidentialité</a></nav>
+    <a href="privacy.html">Confidentialité</a></nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav class="site-nav" aria-label="Navigation principale"><a href="#setup">Installation</a>
+    <a href="support.html" aria-current="page">Assistance</a>
+    <a href="privacy.html">Confidentialité</a></nav>
+      </details>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -51,7 +57,7 @@
     <aside class="support-contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contacter le développeur</h2>
       <p>Indiquez le modèle de votre appareil, votre version d’iOS ou d’iPadOS et ce que vous essayiez de faire. Évitez de joindre vos identifiants ou votre planning personnel.</p>
-      <a href="mailto:pa@cambi.ch">pa@cambi.ch</a>
+      <a href="mailto:contact@annemasse-o-meter.ch">contact@annemasse-o-meter.ch</a>
     </aside>
   </div>
 </div>
@@ -65,10 +71,21 @@
 </a>
         <p>Extension Safari non officielle · Bêta</p>
       </div>
-      <nav class="site-nav" aria-label="Navigation de pied de page"><a class="desktop-link" href="#setup">Installation</a>
+      <nav class="site-nav" aria-label="Navigation de pied de page"><a href="#setup">Installation</a>
     <a href="support.html" aria-current="page">Assistance</a>
-    <a class="desktop-link" href="privacy.html">Confidentialité</a></nav>
+    <a href="privacy.html">Confidentialité</a></nav>
     </div>
   </footer>
+  <script>
+    const mobileNav = document.querySelector(".mobile-nav");
+    mobileNav.addEventListener("click", event => {
+      if (event.target.closest("a")) mobileNav.open = false;
+    });
+    mobileNav.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !mobileNav.open) return;
+      mobileNav.open = false;
+      mobileNav.querySelector("summary").focus();
+    });
+  </script>
 </body>
 </html>
