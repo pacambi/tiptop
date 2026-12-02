@@ -1,34 +1,91 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr-CH">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tip Top — Privacy</title>
-  <style>
-    :root { color-scheme: light dark; font: 17px/1.6 system-ui, sans-serif; }
-    body { max-width: 44rem; margin: auto; padding: 24px; }
-    h1 { font-size: 1.7rem; } h2 { font-size: 1.2rem; margin-top: 1.8rem; }
-  </style>
+  <meta name="description" content="Comment Annemasse-o-meter utilise et conserve les données de votre planning sur votre appareil.">
+  <title>Politique de confidentialité — Annemasse-o-meter</title>
+  <link rel="icon" type="image/png" href="assets/annemasse-o-meter.png">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <h1>Tip Top privacy policy</h1>
-  <p>Effective 24 November 2026 · Beta version 0.1.0</p>
-  <p>Tip Top, shown as Tourenplan Exporter in early beta builds, is an independent Safari extension for exporting your own Tourenplan schedule. Live exports require an existing authorized SBB account; fictional demo exports do not. The extension does not create an account or ask you to enter your password into the extension.</p>
-  <h2>Authentication</h2>
-  <p>When you use Tourenplan in Safari with the extension enabled, the extension observes approved authentication headers used by that website. It saves these headers and their capture time in browser-local extension storage. It uses them only for authenticated requests to the Tourenplan monthly schedule and daily detail APIs over HTTPS.</p>
-  <p>Saved headers expire for API use 30 minutes after the most recent capture. Expired headers are deleted on the next status check or export. They are also deleted when you choose Clear saved login, an API request returns an authentication refusal, or the extension is installed or updated. Expiry does not run a background deletion timer. The website can supply fresh headers on later requests; clearing the extension's saved login does not sign you out of SBB.</p>
-  <h2>Schedule and export files</h2>
-  <p>Try demo uses entirely fictional schedules generated on your device. It does not use saved login headers or send schedule requests to SBB. Demo export filenames include DEMO, and demo JSON identifies its synthetic source. The same local export and activity-summary functions are used for demo and live data.</p>
-  <p>Retrieved schedule data is processed in the extension panel's memory to produce JSON, CSV, and activity summaries. Closing that panel discards its in-memory export. A file you choose to save or share can contain personal work dates, locations, identifiers, activities, and remarks. Files remain wherever you save or share them until you delete them there.</p>
-  <p>The app does not upload your credentials or exports to a developer-operated server. It contains no advertising, tracking, analytics SDK, or developer-operated crash-reporting service.</p>
-  <h2>Other services</h2>
-  <p>Requests go directly to SBB's services. SBB controls its own authentication, server logs, and data handling; this policy does not describe or change those practices. If you save to a cloud drive or share through another app, that service's policies apply. Apple may process TestFlight diagnostics and feedback under its own terms.</p>
-  <h2>Your choices</h2>
-  <p>You can clear saved login headers in the extension, revoke Safari website access, disable or uninstall the extension, and delete exported files from their saved locations. The extension cannot delete files or messages you have already shared with another service.</p>
-  <h2>This website</h2>
-  <p>The public information pages are hosted on GitHub Pages. The pages contain no analytics scripts, forms, or advertising. The hosting provider may process connection information to serve them; its own privacy policy applies to that processing.</p>
-  <h2>Contact and changes</h2>
-  <p>Contact the developer at <a href="mailto:pa@cambi.ch">pa@cambi.ch</a>, or use Send Beta Feedback in TestFlight. Do not include authentication headers, passwords, or unredacted personal schedules in feedback.</p>
-  <p>This policy will be updated if the app's data handling changes. The effective date above identifies this version.</p>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-content wrap">
+      <a class="brand" href="index.html">
+  <img src="assets/annemasse-o-meter.png" alt="" width="36" height="36">
+  <span>Annemasse-o-meter</span>
+</a>
+      <nav class="site-nav" aria-label="Navigation principale"><a class="desktop-link" href="support.html#setup">Installation</a>
+    <a href="support.html">Assistance</a>
+    <a class="desktop-link" href="privacy.html" aria-current="page">Confidentialité</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+<div class="document wrap">
+  <header class="document-heading policy-heading">
+    <h1>Politique de confidentialité</h1>
+    <p class="policy-brand">Annemasse-o-meter</p>
+    <p class="policy-date">En vigueur depuis le 24 novembre 2026 · Version bêta 0.1.0</p>
+  </header>
+
+  <div class="document-grid policy-grid">
+    <article class="policy-article">
+      <p>Annemasse-o-meter est une extension Safari indépendante qui vous permet d’exporter votre propre planning SOPREweb. L’export d’un planning réel nécessite un compte CFF autorisé. La démo utilise des données fictives et ne nécessite aucun compte. L’extension ne crée pas de compte et ne vous demande pas d’y saisir votre mot de passe.</p>
+      <section id="authentification">
+        <h2>Authentification</h2>
+        <p>Lorsque vous utilisez SOPREweb dans Safari avec l’extension activée, celle-ci observe les en-têtes d’authentification autorisés utilisés par le site. Elle enregistre ces en-têtes et l’heure de leur capture dans son espace de stockage local dans Safari. Elle les utilise uniquement pour envoyer des requêtes authentifiées en HTTPS aux API du planning mensuel et du détail journalier de SOPREweb.</p>
+  <p>Les en-têtes enregistrés peuvent servir aux requêtes API pendant 30 minutes après leur dernière capture. Ils sont supprimés lors de la prochaine vérification ou du prochain export après leur expiration. Ils sont aussi supprimés lorsque vous touchez « Effacer la connexion enregistrée », lorsque SOPREweb refuse l’authentification pour une requête de planning mensuel, ou lors de l’installation ou de la mise à jour de l’extension. Aucune tâche de suppression ne s’exécute en arrière-plan à l’expiration. Le site peut fournir de nouveaux en-têtes lors de requêtes ultérieures. Effacer la connexion enregistrée dans l’extension ne vous déconnecte pas des CFF.</p>
+      </section>
+      <section id="planning-et-fichiers-exportes">
+        <h2>Planning et fichiers exportés</h2>
+        <p>Le mode démo utilise des plannings entièrement fictifs, générés sur votre appareil. Il n’utilise pas les en-têtes de connexion enregistrés et n’envoie aucune requête de planning aux CFF. Le nom des fichiers exportés en mode démo contient DEMO, et les fichiers JSON indiquent que les données sont fictives. Les mêmes fonctions locales produisent les analyses et les exports en mode réel et en mode démo.</p>
+  <p>L’extension mémorise le mois sélectionné et conserve jusqu’à trois analyses mensuelles terminées dans son espace de stockage local dans Safari. Ces analyses contiennent des données personnelles du planning, par exemple des dates de service, des lieux, des identifiants, des activités et des remarques. Vous pouvez les consulter sans vous reconnecter aux CFF. Enregistrer une analyse met à jour le mois concerné, et l’extension conserve au maximum trois mois terminés. Les résultats de la démo restent en mémoire tant que le panneau de l’extension est ouvert. Les fichiers que vous enregistrez ou partagez restent à leur destination jusqu’à ce que vous les y supprimiez.</p>
+  <p>L’app ne transmet ni vos données de connexion ni vos exports à un serveur géré par le développeur. Elle ne contient ni publicité, ni suivi, ni kit de développement de mesure d’audience, ni service de rapport de plantage géré par le développeur.</p>
+      </section>
+      <section id="autres-services">
+        <h2>Autres services</h2>
+        <p>Les requêtes sont envoyées directement aux services des CFF. Les CFF gèrent leur propre authentification, leurs journaux de serveurs et le traitement de leurs données. Les pratiques des CFF relèvent de leurs propres règles. Si vous enregistrez un fichier dans le cloud ou le partagez avec une autre app, les règles de ce service s’appliquent. Apple peut traiter les diagnostics et les retours TestFlight selon ses propres conditions.</p>
+      </section>
+      <section id="vos-choix">
+        <h2>Vos choix</h2>
+        <p>Dans Options, choisissez « Effacer les résultats enregistrés » pour supprimer les copies locales du planning, ou « Effacer la connexion enregistrée » pour supprimer à la fois ces copies et les en-têtes d’authentification enregistrés. Effacez les résultats enregistrés avant de changer de compte ou de partager votre profil Safari. Vous pouvez aussi retirer l’autorisation d’accès au site dans Safari, désactiver ou désinstaller l’extension et supprimer les fichiers exportés à l’endroit où vous les avez enregistrés. Les fichiers ou messages déjà partagés via un autre service doivent être supprimés dans ce service.</p>
+      </section>
+      <section id="ce-site-web">
+        <h2>Ce site web</h2>
+        <p>Les pages d’information publiques sont hébergées sur GitHub Pages. Elles ne contiennent ni script de mesure d’audience, ni formulaire, ni publicité. L’hébergeur peut traiter des informations de connexion pour afficher les pages. Sa propre politique de confidentialité s’applique à ce traitement.</p>
+      </section>
+      <section id="contact-et-mises-a-jour">
+        <h2>Contact et mises à jour</h2>
+        <p>Contactez le développeur à l’adresse <a href="mailto:pa@cambi.ch">pa@cambi.ch</a> ou envoyez un retour via TestFlight. N’incluez pas d’en-têtes d’authentification, de mots de passe ou de plannings personnels non anonymisés.</p>
+  <p>Cette politique sera mise à jour si le traitement des données par l’app change. La date d’entrée en vigueur ci-dessus identifie cette version.</p>
+      </section>
+    </article>
+    <nav class="policy-contents" aria-label="Sur cette page">
+      <strong>Sur cette page</strong>
+      <a href="#authentification">Authentification</a>
+      <a href="#planning-et-fichiers-exportes">Planning et fichiers exportés</a>
+      <a href="#autres-services">Autres services</a>
+      <a href="#vos-choix">Vos choix</a>
+      <a href="#ce-site-web">Ce site web</a>
+      <a href="#contact-et-mises-a-jour">Contact et mises à jour</a>
+    </nav>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-content wrap">
+      <div class="publisher">
+        <a class="brand" href="index.html">
+  <img src="assets/annemasse-o-meter.png" alt="" width="36" height="36">
+  <span>Annemasse-o-meter</span>
+</a>
+        <p>Extension Safari non officielle · Bêta</p>
+      </div>
+      <nav class="site-nav" aria-label="Navigation de pied de page"><a class="desktop-link" href="support.html#setup">Installation</a>
+    <a href="support.html">Assistance</a>
+    <a class="desktop-link" href="privacy.html" aria-current="page">Confidentialité</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

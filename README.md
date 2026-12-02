@@ -1,13 +1,9 @@
-# Tip Top
+# Annemasse-o-meter
 
-Public information, privacy policy, and support for Tip Top, an independent Safari extension for Tourenplan exports. Early beta app builds are named Tourenplan Exporter.
+Site d’information et d’assistance de l’extension Safari non officielle pour SOPREweb.
 
-Contact: pa@cambi.ch
+- [Accueil](https://pacambi.github.io/tiptop/)
+- [Assistance](https://pacambi.github.io/tiptop/support.html)
+- [Politique de confidentialité](https://pacambi.github.io/tiptop/privacy.html)
 
-This repository contains the static website only.
-
-- Home: index.html
-- Privacy: privacy.html
-- Support: support.html
-
-Publish with GitHub Pages from the main branch, repository root.
+Ce dépôt contient les fichiers du site publiés par GitHub Pages.
